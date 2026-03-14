@@ -1,0 +1,69 @@
+/* إعدادات الصفحة الأساسية */
+body {
+    margin: 0;
+    padding: 0;
+    background: #050505; /* أسود عميق */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* خلفية متدرجة متحركة */
+.background-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000 70%);
+    z-index: -1;
+}
+
+/* النص المتوهج والطافي */
+.floating-text {
+    font-size: 8rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    position: relative;
+    /* تأثير التوهج المستمر */
+    text-shadow: 
+        0 0 10px #00d2ff,
+        0 0 20px #00d2ff,
+        0 0 40px #00d2ff,
+        0 0 80px #00d2ff;
+    /* حركة الطفو */
+    animation: float 4s ease-in-out infinite, pulse 2s infinite alternate;
+}
+
+/* تفاصيل إضافية أسفل النص */
+.sub-detail {
+    text-align: center;
+    color: #00d2ff;
+    letter-spacing: 5px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: -20px;
+}
+
+/* أنيميشن الطفو */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+/* أنيميشن زيادة التوهج ونقصه */
+@keyframes pulse {
+    from { filter: brightness(1) blur(0px); }
+    to { filter: brightness(1.5) blur(1px); }
+}
+
+/* إضافة نجوم بسيطة كـ "تفاصيل كثيرة" */
+.stars {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.3;
+    z-index: -1;
+}
